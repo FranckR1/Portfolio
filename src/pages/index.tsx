@@ -1,5 +1,5 @@
 import { GetStaticProps } from 'next';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import styles from '../styles/Home.module.css';
 
 import Head from 'next/head';
@@ -45,6 +45,18 @@ export default function Home({ skills, socials, profile, experiences, projects }
     const handleSetRefs = (key: refName, ref: (HTMLElement | null)) => {
     if (ref && !refs[key]) setRefs({ ...refs, [key]: ref })
   }
+
+    useEffect(() => {
+        const animatedElements = document.querySelectorAll('.reveal, .revealTitle');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                entry.target.classList.toggle('isVisible', entry.isIntersecting);
+            });
+        }, { threshold: 0.2 });
+
+        animatedElements.forEach((element) => observer.observe(element));
+        return () => observer.disconnect();
+    }, []);
 
     return (
     <>
