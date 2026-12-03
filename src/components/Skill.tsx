@@ -11,9 +11,7 @@ type propsType = {
 const Skills = ({ skills }: propsType) => {
     return (
         <div className={styles.container}>
-            <h2 className="revealTitle">
-                Compétences
-            </h2>
+            <h2 className="revealTitle"><span>Compétences</span></h2>
             <div className={styles.skillsContainer}>
                 <div className={`${styles.skills} reveal`}>
                     {skills.map((skill, i) => {
