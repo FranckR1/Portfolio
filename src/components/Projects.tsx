@@ -11,8 +11,8 @@ type propsType = {
 const Projects = ({ projects }: propsType) => {
     return (
         <div className={styles.container}>
-            <h2>Projets</h2>
-            <div className={styles.projects}>
+            <h2 className="revealTitle">Projets</h2>
+            <div className={`${styles.projects} reveal`}>
                 {projects.map((project, i) => {
                     return (
                         <section key={i} className={styles.section}>

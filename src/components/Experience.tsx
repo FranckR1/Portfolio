@@ -12,8 +12,8 @@ const Experiences = ({ experiences }: propsType) => {
 
     return (
         <div className={styles.container}>
-            <h2>Expériences</h2>
-            <div className={styles.experiences}>
+            <h2 className="revealTitle">Expériences</h2>
+            <div className={`${styles.experiences} reveal`}>
                 {experiences.map((experience, i) => {
                     return (
                         <section key={i} className={styles.section}>

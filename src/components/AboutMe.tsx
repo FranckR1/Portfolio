@@ -14,10 +14,10 @@ const AboutMe = ({ description, pictureAboutMe }: propsType) => {
     return (
         <>
         <div className={styles.container}>
-            <h2>
+            <h2 className="revealTitle">
                 A propos
             </h2>
-            <div className={styles.aboutMeContainer}>
+            <div className={`${styles.aboutMeContainer} reveal`}>
                 <div className={styles.imageContainer}>
                     <Image 
                         style={{ objectFit: "cover" }}
