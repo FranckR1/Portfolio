@@ -35,11 +35,12 @@ body {
   font-family: sans-serif;
 }
 
-/* Section titles */
 h2 {
+  width: 100%;
   font-size: clamp(28px, 4vw, 40px);
   letter-spacing: 0.15em;
   text-transform: uppercase;
+  text-align: left;
   margin-bottom: 32px;
 }
 
@@ -48,7 +49,6 @@ a {
   text-decoration: none;
 }
 
-/* Visible outline on links and buttons when navigating with the keyboard */
 :focus-visible {
   outline: 2px solid var(--color-text);
   outline-offset: 3px;
@@ -60,7 +60,6 @@ a {
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-/* Title mask: the h2 hides what overflows, the text inside slides up into view */
 .revealTitle {
   overflow: hidden;
 }
