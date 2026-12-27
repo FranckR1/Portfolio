@@ -1,2 +1,2 @@
-export type refName = "A propos" | "Projets" | "Expériences" | "Compétences" ;
+export type refName = "Projets" | "Expériences" | "Compétences";
 export type refType = Record<refName, HTMLElement | null>;
