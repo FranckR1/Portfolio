@@ -1,3 +1,4 @@
+import '../styles/app.css';
 import { Analytics } from "@vercel/analytics/next";
 import { Open_Sans } from 'next/font/google';
 
