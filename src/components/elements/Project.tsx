@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import styles from '../../styles/Project.module.css';
 import { PortableText } from 'next-sanity';
 import type { projectType } from '../../types/projectType';
+import { formatMonthYear } from '../../utils/formatMonthYear';
 
 type propsType = {
     project: projectType;
@@ -25,11 +26,7 @@ const Project = ({ project }: propsType) => {
     const [selectedImageIndex, setSelectedImageIndex] = useState(0);
     const selectedImage = allImages[selectedImageIndex];
 
-    const [ dateString, setDateString ] = useState('');
-
-    useEffect(() => {
-        !onProgress && setDateString(Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(new Date(date)));   
-    }, [onProgress, date]);
+    const dateString = onProgress ? '' : formatMonthYear(date);
 
     return (
         <article className={styles.container}>
