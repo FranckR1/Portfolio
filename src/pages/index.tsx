@@ -7,7 +7,6 @@ import Head from 'next/head';
 import Skills from '../components/Skill';
 import NavBar from '../components/NavBar';
 import Profile from '../components/Profile';
-import AboutMe from '../components/AboutMe';
 import Experiences from '../components/Experience';
 import Projects from '../components/Projects';
 
@@ -36,7 +35,6 @@ export default function Home({ skills, socials, profile, experiences, projects }
 
     const [refMe, setRefMe] = useState<HTMLElement | null>(null);
     const [refs, setRefs] = useState<refType>({
-        "A propos": null,
         "Projets": null,
         "Expériences": null,
         "Compétences": null,
@@ -45,6 +43,21 @@ export default function Home({ skills, socials, profile, experiences, projects }
     const handleSetRefs = (key: refName, ref: (HTMLElement | null)) => {
     if (ref && !refs[key]) setRefs({ ...refs, [key]: ref })
   }
+
+    const progressBarRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const page = document.documentElement;
+            const scrollProgress = page.scrollTop / (page.scrollHeight - page.clientHeight);
+            if (progressBarRef.current) {
+                progressBarRef.current.style.transform = `scaleX(${scrollProgress})`;
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     useEffect(() => {
         const animatedElements = document.querySelectorAll('.reveal, .revealTitle');
@@ -70,16 +83,16 @@ export default function Home({ skills, socials, profile, experiences, projects }
         <div className={styles.container}>
             <header className={styles.header}>
                 <NavBar socials={socials} refHome={refMe} refs={refs} />
+                <div ref={progressBarRef} className={styles.progressBar} aria-hidden="true"></div>
             </header>
             <main className={styles.main}>
                 <section id='profile' ref={refMe ? undefined : ref => ref && setRefMe(ref)} className={styles.section}>
                     <Profile
                         picture={profile.picture}
-                        socials={socials} 
+                        description={profile.description}
+                        socials={socials}
+                        onProjectsClick={() => refs["Projets"]?.scrollIntoView({ behavior: 'smooth' })}
                     />
-                </section>
-                <section ref={ref => handleSetRefs("A propos", ref)} className={styles.section}>
-                    <AboutMe description={profile.description} pictureAboutMe={profile.pictureAboutMe}/>
                 </section>
                 <section ref={ref => handleSetRefs("Projets", ref)} className={styles.section}>
                     <Projects projects={projects}/>
@@ -128,5 +141,6 @@ export const getStaticProps: GetStaticProps<typeProps> = async () => {
       experiences,
       projects,
     },
+    revalidate: 60,
   }
 };
