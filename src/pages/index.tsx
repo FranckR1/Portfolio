@@ -46,6 +46,21 @@ export default function Home({ skills, socials, profile, experiences, projects }
     if (ref && !refs[key]) setRefs({ ...refs, [key]: ref })
   }
 
+    const progressBarRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const page = document.documentElement;
+            const scrollProgress = page.scrollTop / (page.scrollHeight - page.clientHeight);
+            if (progressBarRef.current) {
+                progressBarRef.current.style.transform = `scaleX(${scrollProgress})`;
+            }
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
     useEffect(() => {
         const animatedElements = document.querySelectorAll('.reveal, .revealTitle');
         const observer = new IntersectionObserver((entries) => {
@@ -70,6 +85,7 @@ export default function Home({ skills, socials, profile, experiences, projects }
         <div className={styles.container}>
             <header className={styles.header}>
                 <NavBar socials={socials} refHome={refMe} refs={refs} />
+                <div ref={progressBarRef} className={styles.progressBar} aria-hidden="true"></div>
             </header>
             <main className={styles.main}>
                 <section id='profile' ref={refMe ? undefined : ref => ref && setRefMe(ref)} className={styles.section}>
@@ -128,5 +144,6 @@ export const getStaticProps: GetStaticProps<typeProps> = async () => {
       experiences,
       projects,
     },
+    revalidate: 60,
   }
 };

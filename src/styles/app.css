@@ -12,6 +12,9 @@
   --scrollbar: var(--color-surface);
   --scrollbar-thumb: #8a8a8a;
   --scrollbar-color: var(--scrollbar-thumb) var(--scrollbar);
+
+  --header-height: 80px;
+  --content-max-width: 1120px;
 }
 
 * {
@@ -21,6 +24,8 @@
 }
 
 html {
+  scroll-padding-top: var(--header-height);
+  scroll-snap-type: y mandatory;
   scrollbar-color: var(--scrollbar-color);
 }
 
