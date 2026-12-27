@@ -2,103 +2,165 @@
     position: relative;
     height: 100%;
     width: 100%;
-    max-width: 1100px;
+    max-width: calc(var(--content-max-width) - 64px);
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    position: relative;
-    z-index: 1000;
 }
 
-.homeIcon,
-.menuIcon,
-.socialIcon {
-    color: var(--color-text);
-    height: 25px;
-    width: 25px;
+/* Reset of the default browser style for buttons */
+.name,
+.link,
+.menuButton {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
-    transition: scale 0.1s;
+}
+
+.name {
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+}
+
+.menuSection {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    list-style-type: none;
+}
+
+.link {
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.link:hover {
+    background-color: var(--color-surface);
+}
+
+/* Section currently on screen */
+.link.active {
+    color: var(--color-background);
+    background-color: var(--color-text);
+}
+
+.menuButton {
+    display: none;
 }
 
 .menuIcon {
-    pointer-events: none;
+    height: 25px;
+    width: 25px;
+    color: var(--color-text);
+}
+
+/* On computer the panel is invisible: its links sit directly in the bar */
+.menuPanel {
+    display: contents;
+}
+
+.menuSocials,
+.backdrop {
     display: none;
-    transition: opacity 0.1s, scale 0.1s;
-}
-
-.socials,
-.menuSection {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    list-style-type: none;
-    gap: 50px;
-}
-
-.socials,
-.menuSection li {
-    cursor: pointer;
-}
-
-.menuSection {
-    font-size: 16px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    opacity: 1;
-}
-
-@media screen and (max-width: 1030px) {
-
-    .socials,
-    .menuSection {
-        gap: 20px;
-    }
 }
 
 @media screen and (max-width: 900px) {
-    .menuSection {
-        font-size: 16px;
-        font-weight: normal;
-        letter-spacing: 0;
+    /* The panel and the backdrop are placed relative to the header, not the nav */
+    .container {
+        position: static;
     }
-}
 
-@media screen and (max-width: 690px) {
-    .menuIcon {
-        position: relative;
-        pointer-events: auto;
+    .menuButton {
+        display: flex;
+        padding: 8px;
+    }
+
+    /* Dark background under the open menu */
+    .backdrop {
         display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.35);
     }
 
-    .socials {
-        gap: 40px;
+    /* Full width panel under the navigation bar */
+    .menuPanel {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 8px 16px 16px;
+        background-color: var(--color-background);
+        border-bottom: 1px solid var(--color-border);
+        transform: translateY(-10px);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.2s ease-out, opacity 0.2s, visibility 0.2s;
+    }
+
+    .menuPanel.open {
+        transform: none;
+        opacity: 1;
+        visibility: visible;
     }
 
     .menuSection {
-        background-color: var(--color-background);
-        border: 1px solid var(--color-border);
-        height: 180px;
-        width: 180px;
-        transform: scale(0, 0);
-        opacity: 0;
-        overflow: hidden;
         flex-direction: column;
-        justify-content: space-evenly;
+        align-items: stretch;
         gap: 0;
-        position: absolute;
-        right: 0;
-        top: 45px;
-        border-radius: 20px;
-        font-size: 16px;
-        font-weight: bold;
-        letter-spacing: 3px;
-        transition: transform 0.2s ease-out, opacity 0.2s;
     }
 
-    .menuSection.open {
-        opacity: 1;
-        transform: scale(1, 1);
+    .menuSection li + li {
+        border-top: 1px solid var(--color-border);
+    }
+
+    /* Big links, easy to tap */
+    .link {
+        width: 100%;
+        min-height: 56px;
+        padding: 0 8px;
+        border-radius: 0;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .link:hover {
+        background: none;
+    }
+
+    .link.active {
+        color: var(--color-text);
+        background: none;
+        text-decoration: underline;
+    }
+
+    .menuSocials {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .socialLink {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 48px;
+        border: 1px solid var(--color-border-strong);
+        border-radius: 999px;
+        font-weight: 600;
     }
 }
