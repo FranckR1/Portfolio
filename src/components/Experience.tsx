@@ -13,14 +13,16 @@ const Experiences = ({ experiences }: propsType) => {
     return (
         <div className={styles.container}>
             <h2 className="revealTitle"><span>Expériences</span></h2>
-            <div className={`${styles.experiences} reveal`}>
+            <ol className={styles.timeline}>
                 {experiences.map((experience, i) => {
                     return (
-                        <section key={i} className={styles.section}>
+                        <li key={i} className={`${styles.timelineItem} reveal`}>
+                            <span className={styles.timelineDot} aria-hidden="true"></span>
                             <Experience experience={experience} />
-                        </section>)
+                        </li>
+                    )
                 })}
-            </div>
+            </ol>
         </div>
     )
 }

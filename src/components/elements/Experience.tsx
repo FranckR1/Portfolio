@@ -1,10 +1,10 @@
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import styles from '../../styles/Experience.module.css';
 import Image from 'next/image';
-import Skill from './Skill';
 import { PortableText } from 'next-sanity';
 
 import type { experienceType } from '../../types/experienceType';
+import { formatMonthYear } from '../../utils/formatMonthYear';
 
 type propsType = {
     experience: experienceType;
@@ -24,51 +24,54 @@ const Experience = ({ experience }: propsType) => {
         skills,
     } = experience;
 
-    const [startDateStr, setStartDateStr] = useState('');
-    const [endDateStr, setEndDateStr] = useState('');
+    const isOngoing = !endDate;
 
-    useEffect(() => {
-        setStartDateStr(Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(new Date(startDate)));
-        setEndDateStr(Intl.DateTimeFormat(undefined, { month: 'long', year: 'numeric' }).format(new Date(endDate)));
-    }, [startDate, endDate]);
+    const startDateStr = formatMonthYear(startDate);
+    const endDateStr = isOngoing ? '' : formatMonthYear(endDate);
+
+    const placeAndIndustry = [location, industry].filter(Boolean).join(' · ');
 
     return (
-        <div className={styles.container}>
+        <article className={styles.container}>
             <div className={styles.imageContainer}>
                 <Image
                     className={styles.image}
                     style={{ objectFit: "contain" }}
                     src={logo.url}
-                    alt={logo.alt || 'Image'}
+                    alt={logo.alt || company}
                     fill
-                    sizes='600px'
+                    sizes='72px'
                 />
             </div>
-            <div className={styles.titleContainer}>
-                <h3 className={styles.title}>{jobTitle}</h3>
-                <h3 className={styles.company}>{company}</h3>
-                <div className={styles.dates}>
-                    <p>
-                        <time className={styles.date}>{startDateStr}</time>
-                        <span> à </span>
-                        <time className={styles.date}>{endDateStr}</time>
+            <div className={styles.content}>
+                <div className={styles.titleContainer}>
+                    <h3 className={styles.title}>
+                        {jobTitle} <span className={styles.company}>· {company}</span>
+                    </h3>
+                    <p className={styles.dates}>
+                        <time>{startDateStr}</time>
+                        <span> – </span>
+                        {isOngoing
+                            ? <span className={styles.ongoingBadge}>Aujourd&apos;hui</span>
+                            : <time>{endDateStr}</time>}
                     </p>
                 </div>
-            </div>
-            <div className={styles.skills}>
-                {skills.map((skill, i) => {
-                    return (
-                        <div key={i} className={styles.skill}>
-                            <Skill skill={skill} maxSize={60} />
-                        </div>
-                    );
-                })}
-            </div>
 
-            <div className={styles.description}>
-                <PortableText value={description} />
+                {placeAndIndustry && <p className={styles.place}>{placeAndIndustry}</p>}
+
+                <div className={styles.description}>
+                    <PortableText value={description} />
+                </div>
+
+                <ul className={styles.skills} aria-label="Technologies">
+                    {skills.map((skill, i) => {
+                        return (
+                            <li key={i} className={styles.skill}>{skill.skill}</li>
+                        );
+                    })}
+                </ul>
             </div>
-        </div>
+        </article>
     )
 }
 
